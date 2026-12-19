@@ -1,0 +1,22 @@
+name: Java Build & Run Check
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+      - name: Compile and run sample input
+        run: |
+          mkdir -p out
+          javac -d out src/project005/*.java
+          printf "3\ngatot cahyo prakoso\n4000000\n2\n3\n0\njharto\n0\n1\n0\nkristy yunita\n6000000\n2\n0\n0\n" | java -cp out project005.MainPegawai
